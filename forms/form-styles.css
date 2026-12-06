@@ -163,3 +163,7 @@ body:has(.clinical-shell) {
 @media (prefers-reduced-motion: reduce) {
   .clinical-shell .clinical-choice-box { transition: none; }
 }
+
+.echo-accreditation:not(:has(input[name="fusic"][value="No"]:checked)) .echo-supervisor-name {
+  display: none;
+}
