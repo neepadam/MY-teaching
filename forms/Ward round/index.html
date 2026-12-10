@@ -938,7 +938,7 @@
     <div class="space-y-5">
 
       <!-- VTE -->
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+      <div id="standard-vte-housekeeping" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
         <div class="font-medium">VTE prophylaxis reviewed</div>
 
         <div class="flex gap-5 flex-wrap">
@@ -996,23 +996,64 @@
 
     <div id="burns-housekeeping" class="mt-5 border-t pt-4" hidden>
       <p class="font-medium mb-2">Ensure the following is done:</p>
-      <ul class="list-disc pl-5 space-y-2">
-        <li>Octenisan body wash</li>
-        <li>Enhanced thromboprophylaxis as per Trust VTE Policy</li>
-        <li>Daily weights in dry dressings</li>
-        <li>Weekly BD glucan in burns over 40% TBSA or with other risk factors for fungal infection</li>
-        <li>Chlorhexidine mouthwash</li>
-        <li>
-          <div role="group" aria-labelledby="burns-pressure-label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
-            <span id="burns-pressure-label">Intra-abdominal pressures every 8 hours for extensive abdominal burns or burns &gt;40% TBSA</span>
-            <div class="flex gap-5 flex-wrap">
-              <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="Yes"><span class="clinical-choice-box">Yes</span></label>
-              <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="N/A"><span class="clinical-choice-box">N/A</span></label>
-            </div>
+      <div class="space-y-5">
+        <div role="group" aria-labelledby="burns_octenisan_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_octenisan_label" class="font-medium">Octenisan body wash prescribed</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_octenisan" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_octenisan" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_octenisan" value="N/A"><span class="clinical-choice-box">N/A</span></label>
           </div>
-        </li>
-        <li>Regular and appropriate analgesia. Refer to the Analgesia in Acute Burns Patients protocol.</li>
-      </ul>
+        </div>
+        <div role="group" aria-labelledby="burns_vte_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_vte_label" class="font-medium">Enhanced thromboprophylaxis as per Trust VTE Policy</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_vte" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_vte" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_vte" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="burns_daily_weights_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_daily_weights_label" class="font-medium">Daily weights in dry dressings</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_daily_weights" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_daily_weights" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_daily_weights" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="burns_bd_glucan_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_bd_glucan_label" class="font-medium">Weekly BD glucan in burns over 40% TBSA or with other risk factors for fungal infection</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_bd_glucan" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_bd_glucan" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_bd_glucan" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="burns_chlorhexidine_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_chlorhexidine_label" class="font-medium">Chlorhexidine mouthwash prescribed</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_chlorhexidine" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_chlorhexidine" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_chlorhexidine" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="burns_abdominal_pressures_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_abdominal_pressures_label" class="font-medium">Intra-abdominal pressures every 8 hours for extensive abdominal burns or burns &gt;40% TBSA</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+        <div role="group" aria-labelledby="burns_analgesia_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+          <span id="burns_analgesia_label" class="font-medium">Regular and appropriate analgesia. Refer to the Analgesia in Acute Burns Patients protocol.</span>
+          <div class="flex gap-5 flex-wrap">
+            <label class="clinical-choice"><input type="radio" name="burns_analgesia" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_analgesia" value="No"><span class="clinical-choice-box">No</span></label>
+            <label class="clinical-choice"><input type="radio" name="burns_analgesia" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -1121,6 +1162,7 @@
     document.getElementById("ward-round-title").textContent = burnsWardRoundTitle;
     document.getElementById("housekeeping-title").textContent = housekeepingTitle;
     document.getElementById("burns-housekeeping").hidden = false;
+    document.getElementById("standard-vte-housekeeping").classList.add("hidden");
   }
 
   let latestNoteHTML = "";
@@ -1722,10 +1764,6 @@
 
     const housekeepingItems = [
       {
-        label: "VTE prophylaxis reviewed",
-        name: "vte"
-      },
-      {
         label: "PPI reviewed",
         name: "ppi"
       },
@@ -1745,10 +1783,14 @@
     ];
 
     if (isBurnsWardRound) {
-      housekeepingItems.push({
-        label: document.getElementById("burns-pressure-label").textContent,
-        name: "burns_abdominal_pressures"
-      });
+      for (const group of document.querySelectorAll("#burns-housekeeping [role=group]")) {
+        housekeepingItems.push({
+          label: document.getElementById(group.getAttribute("aria-labelledby")).textContent,
+          name: group.querySelector("input").name
+        });
+      }
+    } else {
+      housekeepingItems.unshift({ label: "VTE prophylaxis reviewed", name: "vte" });
     }
 
     housekeepingItems.forEach(item => {
