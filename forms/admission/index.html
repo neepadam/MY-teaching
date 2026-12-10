@@ -11,7 +11,7 @@
 <body class="bg-gray-100 p-6">
 
 <div class="clinical-shell max-w-4xl mx-auto bg-white shadow p-6 rounded">
-<h1 class="clinical-title text-3xl font-bold mb-6">ICU Admission Note Generator</h1>
+<h1 id="admission-title" class="clinical-title text-3xl font-bold mb-6">ICU Admission Note Generator</h1>
 
 <!-- RESPONSIBILITY -->
 <h2 class="clinical-section-title text-xl font-bold bg-blue-600 text-white p-2 mt-6 rounded">
@@ -346,6 +346,177 @@
     <input type="radio" name="plan_discussed" value="No"> No
   </label>
 </div>
+<section id="burns-checklist" aria-labelledby="burns-checklist-title" hidden>
+  <h2 id="burns-checklist-title" class="clinical-section-title text-xl font-bold bg-indigo-600 text-white p-2 mt-6">
+    Burns Checklist
+  </h2>
+  <p class="mt-3">Please confirm that the following has been considered or actioned.</p>
+  <div class="mt-4 space-y-4">
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">A – Airway</legend>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Leave ET tube uncut</span>
+      </label>
+      <div>
+        <label for="burns_et_position" class="block font-semibold">ET tube position at the teeth (cm)</label>
+        <input id="burns_et_position" type="text" inputmode="decimal" class="w-full border p-2 rounded">
+      </div>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Chlorhexidine mouthwash</span>
+      </label>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">B – Breathing</legend>
+      <fieldset>
+        <legend class="font-semibold">Bronchoscopy if any suspicion of inhalation injury</legend>
+        <label class="mr-3">
+          <input type="radio" name="burns_bronchoscopy" value="Yes (performed or planned)"> Yes (performed or planned)
+        </label>
+        <label>
+          <input type="radio" name="burns_bronchoscopy" value="Not required"> Not required
+        </label>
+      </fieldset>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Start the inhalation injury protocol if there is evidence of injury (NAC / salbutamol / heparin nebulisers)</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Consider poisons such as carbon monoxide or cyanide, particularly if lactate is raised without explanation</span>
+      </label>
+      <div>
+        <label for="burns_cxr" class="block font-semibold">CXR findings</label>
+        <textarea id="burns_cxr" class="w-full border p-2 rounded"></textarea>
+      </div>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">C – Circulation</legend>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Fluid resuscitation via the Parkland formula. Crystalloid 3 mL/kg × %TBSA burn over 24 hours. Give the first half in the first 8 hours from injury and the second half in the remaining 16 hours.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>If significantly more fluid is needed than calculated, consider 100–200 mL of 20% HAS.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Use the Parkland formula as a starting point. Guide fluid resuscitation by regular clinical assessments and refer to the fluid management in burns protocol. Hb concentration is a useful marker before theatre.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Insert a urethral catheter with temperature monitoring</span>
+      </label>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">D – Analgesia</legend>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Regular and appropriate analgesia. Refer to the Analgesia in Acute Burns Patients protocol.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>If treating with NexoBrid, high levels of sedation and analgesia are required. Ketamine and other adjuncts may be needed in addition to usual sedation.</span>
+      </label>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">E – Environment</legend>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Temperature control with a central temperature probe (oesophageal or bladder)</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Active warming as required (Bair Hugger, fluid warmer)</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Warm room</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Consider oesophageal temperature control</span>
+      </label>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">F – Feeding</legend>
+      <div>
+        <label for="burns_weight" class="block font-semibold">Admission weight (kg)</label>
+        <input id="burns_weight" type="text" inputmode="decimal" class="w-full border p-2 rounded">
+      </div>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>NG tube emergency feeding as soon as possible. Bridle if there are significant facial burns.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Glucose control. Consider VRII.</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>PPI</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Intra-abdominal pressures every 8 hours for extensive abdominal burns or burns &gt;40% TBSA</span>
+      </label>
+    </fieldset>
+    <fieldset class="border rounded p-3 space-y-2">
+      <legend class="font-semibold px-1">Other considerations</legend>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Octenisan body wash</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Enhanced thromboprophylaxis as per Trust VTE Policy</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>ICU bloods, creatine kinase, group and save, and baseline PCT</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Swab all burn sites</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Check tetanus status</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Ophthalmology referral for facial burns</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Medical photography</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Daily weights in dry dressings</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Do not prescribe beta blockers or oxandrolone acutely for hypermetabolism</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Discuss the plan with the burns surgical team</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>If using NexoBrid, give a fluid bolus before application (e.g. an extra 1 L of Plasma-Lyte)</span>
+      </label>
+      <label class="flex items-baseline gap-2">
+        <input type="checkbox">
+        <span>Weekly BD glucan in burns over 40% TBSA or with other risk factors for fungal infection</span>
+      </label>
+    </fieldset>
+  </div>
+</section>
+
 <!-- BUTTONS -->
 <div class="mt-6 flex gap-3">
   <button onclick="generateNote()" class="bg-blue-600 text-white px-4 py-2 rounded">
@@ -363,12 +534,50 @@
     Copy
   </button>
   <p class="mt-3 text-sm text-gray-600">
-    Paste this note into the patient PPM record and set the title as <strong>“ICU Admission”</strong>.
+    Paste this note into the patient PPM record and set the title as <strong id="ppm-note-title">“ICU Admission”</strong>.
   </p>
 </div>
 </div>
 
 <script>
+const isBurnsAdmission = new URLSearchParams(window.location.search).get("type") === "burns";
+const burnsChecklist = document.getElementById("burns-checklist");
+if (isBurnsAdmission) {
+  document.title = "Burns Admission Document";
+  document.getElementById("admission-title").textContent = document.title;
+  document.getElementById("ppm-note-title").textContent = "“Burns Admission Document”";
+  burnsChecklist.hidden = false;
+}
+
+function formatBurnsChecklist() {
+  const groups = [];
+  for (const group of burnsChecklist.querySelectorAll(":scope > div > fieldset")) {
+    const items = [];
+    for (const field of group.querySelectorAll("input:checked, input[type=text], textarea")) {
+      if (field.type === "checkbox") {
+        items.push(field.labels[0].textContent.trim());
+        continue;
+      }
+
+      const value = field.value.trim();
+      if (!value) continue;
+      const label = field.type === "radio" ? field.closest("fieldset").firstElementChild : field.labels[0];
+      items.push(`${label.textContent.trim()}: ${value}`);
+    }
+
+    if (items.length) {
+      const list = document.createElement("ul");
+      for (const item of items) {
+        const entry = document.createElement("li");
+        entry.textContent = item;
+        list.appendChild(entry);
+      }
+      groups.push(`<b>${group.firstElementChild.textContent}</b>${list.outerHTML.replace(/\n/g, "<br>")}`);
+    }
+  }
+  return "<b>Burns Checklist</b><br>" + (groups.join("") || "No responses recorded.<br>");
+}
+
   function formatText(text){
   return (text || "").replace(/\n/g, "<br>");
 }
@@ -406,7 +615,8 @@ if (errors.length > 0) {
   return;
 }
   
-let output = "<b>ICU ADMISSION NOTE</b><br><br>";
+const noteTitle = isBurnsAdmission ? "Burns Admission Document" : "ICU ADMISSION NOTE";
+let output = `<b>${noteTitle}</b><br><br>`;
 
 output += "<b>RESPONSIBILITY</b><br>";
 output += `Referring team: ${ref_team.value}<br>`;
@@ -474,6 +684,10 @@ output += `<b>PLAN:</b><br>${formatText(plan.value)}<br><br>`;
 
 output += `The above plan has been discussed with an ICM consultant: ${getRadio("plan_discussed")}<br><br>`;
   
+if (isBurnsAdmission) {
+  output += formatBurnsChecklist();
+}
+
 latestNoteHTML = output;
 document.getElementById("output").innerHTML = output;
 }
