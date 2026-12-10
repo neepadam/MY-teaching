@@ -540,7 +540,17 @@
 </div>
 
 <script>
-const isBurnsAdmission = new URLSearchParams(window.location.search).get("type") === "burns";
+const requestedBurnsAdmission = new URLSearchParams(window.location.search).get("type") === "burns";
+let isBurnsAdmission = false;
+if (requestedBurnsAdmission) {
+  window.alert("New Form Coming Soon");
+  isBurnsAdmission = window.prompt("Enter the password to preview the Burns Admission Document.") === "Burns123";
+  if (!isBurnsAdmission) {
+    document.documentElement.hidden = true;
+    window.location.replace("../index.html");
+  }
+}
+
 const burnsChecklist = document.getElementById("burns-checklist");
 if (isBurnsAdmission) {
   document.title = "Burns Admission Document";
