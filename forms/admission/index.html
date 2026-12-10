@@ -312,6 +312,7 @@
 
 <div>
   <label class="font-semibold block">Infection, Micro & Antimicrobials:</label>
+  <p data-burns-only hidden class="mt-1 text-sm font-medium">Send off baseline PCT</p>
   
   <label class="block mt-2 text-sm font-semibold">Micro / Antimicrobials</label>
   <textarea id="micro_text" class="w-full border p-2 rounded"></textarea>
@@ -337,6 +338,7 @@
 
   <div>
     <label class="font-semibold block">Renal</label>
+    <p data-burns-only hidden class="mt-1 text-sm font-medium">Send off baseline CK</p>
     <textarea id="renal" class="w-full border p-2 rounded"></textarea>
   </div>
 
@@ -490,7 +492,7 @@ if (isBurnsAdmission) {
   for (const section of document.querySelectorAll("[data-burns-only]")) {
     section.hidden = false;
   }
-  document.getElementById("plan").placeholder = "Please check checklist below and add any outstanding jobs to the plan";
+  document.getElementById("plan").placeholder = "Please refer to the checklist below and add any outstanding jobs to the plan";
 }
 
 function formatField(id) {

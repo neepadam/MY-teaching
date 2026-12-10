@@ -14,7 +14,7 @@
 
   <div class="clinical-shell max-w-5xl mx-auto bg-white shadow-lg p-5 md:p-8 rounded-lg">
 
-    <h1 class="clinical-title text-3xl font-bold mb-2">
+    <h1 id="ward-round-title" class="clinical-title text-3xl font-bold mb-2">
       ICU Daily Ward Round → Clinical Note Generator
     </h1>
 
@@ -925,7 +925,7 @@
 
   <!-- HOUSEKEEPING -->
 <details open class="mb-5 border rounded-lg overflow-hidden">
-  <summary class="cursor-pointer bg-stone-700 text-white font-bold text-lg px-4 py-3">
+  <summary id="housekeeping-title" class="cursor-pointer bg-stone-700 text-white font-bold text-lg px-4 py-3">
     HOUSEKEEPING
   </summary>
 
@@ -992,6 +992,27 @@
         </div>
       </div>
 
+    </div>
+
+    <div id="burns-housekeeping" class="mt-5 border-t pt-4" hidden>
+      <p class="font-medium mb-2">Ensure the following is done:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>Octenisan body wash</li>
+        <li>Enhanced thromboprophylaxis as per Trust VTE Policy</li>
+        <li>Daily weights in dry dressings</li>
+        <li>Weekly BD glucan in burns over 40% TBSA or with other risk factors for fungal infection</li>
+        <li>Chlorhexidine mouthwash</li>
+        <li>
+          <div role="group" aria-labelledby="burns-pressure-label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+            <span id="burns-pressure-label">Intra-abdominal pressures every 8 hours for extensive abdominal burns or burns &gt;40% TBSA</span>
+            <div class="flex gap-5 flex-wrap">
+              <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="Yes"><span class="clinical-choice-box">Yes</span></label>
+              <label class="clinical-choice"><input type="radio" name="burns_abdominal_pressures" value="N/A"><span class="clinical-choice-box">N/A</span></label>
+            </div>
+          </div>
+        </li>
+        <li>Regular and appropriate analgesia. Refer to the Analgesia in Acute Burns Patients protocol.</li>
+      </ul>
     </div>
 
   </div>
@@ -1091,6 +1112,17 @@
 
 
 <script>
+  const isBurnsWardRound = new URLSearchParams(window.location.search).get("type") === "burns";
+  const burnsWardRoundTitle = "Burns daily ward round";
+  const housekeepingTitle = isBurnsWardRound ? "Housekeeping (specific for Burns patients)" : "Housekeeping";
+
+  if (isBurnsWardRound) {
+    document.title = burnsWardRoundTitle;
+    document.getElementById("ward-round-title").textContent = burnsWardRoundTitle;
+    document.getElementById("housekeeping-title").textContent = housekeepingTitle;
+    document.getElementById("burns-housekeeping").hidden = false;
+  }
+
   let latestNoteHTML = "";
   let latestNotePlainText = "";
 
@@ -1201,8 +1233,9 @@
 
 
     // Title
-    html += `<b>ICU DAILY WARD ROUND</b><br>`;
-    plainText += "ICU DAILY WARD ROUND\n";
+    const title = isBurnsWardRound ? burnsWardRoundTitle : "ICU DAILY WARD ROUND";
+    html += `<b>${title}</b><br>`;
+    plainText += `${title}\n`;
 
     if (icuDay) {
       html += `<b>ICU Day:</b> ${escapeHTML(icuDay)}<br>`;
@@ -1711,6 +1744,13 @@
       
     ];
 
+    if (isBurnsWardRound) {
+      housekeepingItems.push({
+        label: document.getElementById("burns-pressure-label").textContent,
+        name: "burns_abdominal_pressures"
+      });
+    }
+
     housekeepingItems.forEach(item => {
       const answer = radioValue(item.name);
 
@@ -1720,10 +1760,10 @@
       }
     });
 
-    html += addSection("Housekeeping", housekeepingHTML);
+    html += addSection(housekeepingTitle, housekeepingHTML);
 
     if (housekeepingPlainText) {
-      plainText += `\nHousekeeping\n${housekeepingPlainText}`;
+      plainText += `\n${housekeepingTitle}\n${housekeepingPlainText}`;
     }
 
 
