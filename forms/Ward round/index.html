@@ -995,7 +995,6 @@
     </div>
 
     <div id="burns-housekeeping" class="mt-5 border-t pt-4" hidden>
-      <p class="font-medium mb-2">Ensure the following is done:</p>
       <div class="space-y-5">
         <div role="group" aria-labelledby="burns_octenisan_label" class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
           <span id="burns_octenisan_label" class="font-medium">Octenisan body wash prescribed</span>
@@ -1153,7 +1152,17 @@
 
 
 <script>
-  const isBurnsWardRound = new URLSearchParams(window.location.search).get("type") === "burns";
+  const requestedBurnsWardRound = new URLSearchParams(window.location.search).get("type") === "burns";
+  let isBurnsWardRound = false;
+  if (requestedBurnsWardRound) {
+    window.alert("New Form Coming Soon");
+    isBurnsWardRound = window.prompt("Enter the password to preview the Burns daily ward round.") === "Burns123";
+    if (!isBurnsWardRound) {
+      document.documentElement.hidden = true;
+      window.location.replace("../index.html");
+    }
+  }
+
   const burnsWardRoundTitle = "Burns daily ward round";
   const housekeepingTitle = isBurnsWardRound ? "Housekeeping (specific for Burns patients)" : "Housekeeping";
 
